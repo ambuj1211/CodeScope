@@ -1,0 +1,118 @@
+{
+  "name": "codescope-analyzer",
+  "publisher": "BrilliantAmbuj",
+  "displayName": "CodeScope",
+  "description": "Code Intelligence & Dependency Analyzer",
+  "version": "0.0.1",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ambuj1211/CodeScope.git"
+  },
+  "type": "commonjs",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codescope.analyzeWorkspace",
+        "title": "CodeScope: Analyze Workspace"
+      },
+      {
+        "command": "codescope.searchSymbols",
+        "title": "CodeScope: Search Indexed Symbols"
+      },
+      {
+        "command": "codescope.analyzeImpact",
+        "title": "CodeScope: Analyze Impact"
+      },
+      {
+        "command": "codescope.exportRelationshipReport",
+        "title": "CodeScope: Export Interactive Relationship Report"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codescope",
+          "title": "CodeScope",
+          "icon": "resources/codescope.svg"
+        }
+      ]
+    },
+    "views": {
+      "codescope": [
+        {
+          "id": "codescope.projectOverview",
+          "name": "Project Overview"
+        },
+        {
+          "id": "codescope.workspaceExplorer",
+          "name": "Files and Symbols"
+        },
+        {
+          "id": "codescope.impactView",
+          "name": "Relationships and Impact"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "codescope.analyzeWorkspace",
+          "when": "view == codescope.projectOverview",
+          "group": "navigation"
+        },
+        {
+          "command": "codescope.searchSymbols",
+          "when": "view == codescope.workspaceExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "codescope.analyzeImpact",
+          "when": "view == codescope.impactView",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package && node scripts/prepare-release.cjs",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "test:cancellation": "npm run compile-tests && npm run compile && node src/test/run-cancellation-test.cjs",
+    "test:relationship": "npm run compile-tests && npm run compile && node src/test/run-cancellation-test.cjs \"Interactive relationship export\""
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.146.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "ts-loader": "^9.6.2",
+    "webpack": "^5.107.2",
+    "webpack-cli": "^7.0.3",
+    "mermaid": "^12.4.0",
+    "type-fest": "^4.41.0",
+    "license-webpack-plugin": "^4.0.2",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}

@@ -1,0 +1,17 @@
+**
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!dist/extension.js
+!dist/relationship-webview.js
+!dist/relationship-webview.js.LICENSE.txt
+!dist/relationship-licenses.txt
+!resources/codescope.svg
+!engine/build/Release/codescope-engine.exe
+!engine/build/Release/sqlite3.dll
+!engine/build/Release/libcrypto-3-x64.dll
+!engine/third_party/tree-sitter-*/LICENSE
+!vcpkg_installed/x64-windows/share/openssl/copyright
+!vcpkg_installed/x64-windows/share/sqlite3/copyright
+!vcpkg_installed/x64-windows/share/tree-sitter/copyright

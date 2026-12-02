@@ -1,0 +1,23 @@
+# CodeScope runtime data
+.codescope/
+
+# VS Code test runtime
+.vscode-test/
+
+# Build outputs
+engine/build/
+build/
+cmake-build-*/
+dist/
+out/
+
+# Dependencies
+node_modules/
+vcpkg_installed/
+
+# Diagnostic logs
+codescope-error.txt
+codescope-output.txt
+
+# VSIX packages
+*.vsix
